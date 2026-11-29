@@ -12,10 +12,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bocal de Noël">
 <title>Le bocal de Noël</title>
-<script>
-/* Diagnostic : affiche les erreurs JavaScript à l'écran (utile sur iPhone, sans console) */
-window.addEventListener("error",function(e){var d=document.getElementById("err");if(!d){d=document.createElement("pre");d.id="err";d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#fff;color:#900;padding:10px;font:13px/1.4 monospace;white-space:pre-wrap;border-radius:8px;max-height:40vh;overflow:auto";(document.body||document.documentElement).appendChild(d)}d.textContent+="Erreur : "+(e.message||"inconnue")+" (ligne "+e.lineno+", col "+e.colno+")\n"});
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -134,6 +130,52 @@ h2.sec{font:800 22px/1.2 Fraunces,Georgia,serif;margin:30px 0 10px;text-align:ce
 .tile{width:44px;height:48px;border:0;border-radius:10px;background:var(--paper);color:var(--ink);font:800 22px Fraunces,Georgia,serif;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.3)}
 .tile:disabled{opacity:.25;cursor:default}
 .grow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#game{overflow:auto}
+/* ===== Bonus, histoires, nouveaux jeux ===== */
+.bonus{display:block;width:100%;text-align:left;border:0;border-radius:14px;padding:12px 14px;margin-top:14px;background:linear-gradient(135deg,#f3c969,#e0a83a);color:#4a1b05;font:15px/1.35 Nunito,sans-serif;cursor:pointer;box-shadow:0 4px 0 #b88a2a}
+.bonus b{display:block;font-size:17px;margin-bottom:2px}
+.bonus.gold{cursor:default;background:linear-gradient(135deg,#fff6d6,#f3c969 50%,#fff6d6)}
+.bonus:focus-visible,.libb:focus-visible,.qb:focus-visible,.pe:focus-visible,.bell:focus-visible,.kb button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.paper.gold{border-top:8px solid #e0a83a;background-color:#fff4d0;box-shadow:0 0 0 3px #f3c969,0 0 34px rgba(243,201,105,.75),0 14px 30px rgba(0,0,0,.35)}
+.games{margin-bottom:6px}
+.games .wide{grid-column:1/-1;flex-direction:row;min-height:72px;gap:14px;text-align:left;font-size:16px}
+.lib{list-style:none;margin:0 0 12px;padding:0}.lib li{border-top:1px solid rgba(255,255,255,.14)}
+.libb{background:none;border:0;color:#fff;font:15px Nunito,sans-serif;text-align:left;padding:10px 0;min-height:44px;cursor:pointer;width:100%}
+.lock{display:block;padding:12px 0;color:var(--muted);font-size:15px}
+.story{background:var(--paper);color:var(--ink);border-radius:10px;padding:18px 18px 12px;font:600 18px/1.6 Fraunces,Georgia,serif;min-height:240px;margin-bottom:14px}
+.story p{margin:0 0 6px}.story .sart svg{width:76px;height:79px;display:block;margin:0 auto 8px}
+.story .sig{margin:8px 4px 0}
+.btn2:disabled{opacity:.35;cursor:default}
+.wgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;touch-action:none;-webkit-user-select:none;user-select:none;background:var(--paper);border-radius:10px;padding:6px}
+.gc{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font:800 clamp(14px,4.4vw,20px) Nunito,sans-serif;color:var(--ink);border-radius:6px}
+.gc.f0{background:#ffb3b8}.gc.f1{background:#b6e8d3}.gc.f2{background:#ffe08a}.gc.f3{background:#bcd6ff}.gc.f4{background:#e3c4ff}.gc.f5{background:#ffcf9e}.gc.f6{background:#c9f0a6}.gc.f7{background:#ffc4e6}
+.gc.sel{background:#f3c969!important;color:#4a1b05}
+.wl{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:12px 0 0;font-weight:700}
+.wl .ok{text-decoration:line-through;opacity:.45}
+.qt{background:var(--paper);color:var(--ink);border-radius:10px;padding:14px;font:600 17px/1.5 Fraunces,Georgia,serif;margin-bottom:12px}
+.qo{display:grid;gap:8px}
+.qb{min-height:48px;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font:700 16px Nunito,sans-serif;cursor:pointer;border:2px solid rgba(255,255,255,.3);padding:6px 10px}
+.qb.good{background:#1f6f5c;border-color:#8ff0c8}.qb.bad{background:#6e1414;border-color:#ff9a9a}
+.treebox{position:relative;width:100%;max-width:330px;margin:0 auto;aspect-ratio:300/360;cursor:crosshair;-webkit-user-select:none;user-select:none}
+.treebox svg{width:100%;height:100%;display:block}
+.orn{position:absolute;transform:translate(-50%,-50%);font-size:clamp(20px,7vw,28px);line-height:1;cursor:pointer;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.pal{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.pe{width:44px;height:44px;border-radius:10px;border:2px solid transparent;background:rgba(255,255,255,.12);font-size:24px;cursor:pointer;padding:0}
+.pe.on{border-color:#f3c969;background:rgba(243,201,105,.3)}
+.pe.lk{opacity:.45;font-size:16px}
+.bells{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:300px;margin:0 auto}
+.bell{aspect-ratio:1;border:0;border-radius:24px;font-size:46px;cursor:pointer;opacity:.55;transition:opacity .1s,transform .1s;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.bell.lit{opacity:1;transform:scale(1.07);box-shadow:0 0 30px #fff}
+.sm{display:block;width:170px;height:198px;margin:0 auto 4px;overflow:visible}
+.sm .p{transition:opacity .6s,transform .6s}.sm .p.melt{opacity:0;transform:translateY(24px)}
+#bod{transition:transform .6s}
+.kb{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:4px}
+.kb button{width:36px;height:44px;border:0;border-radius:8px;background:var(--paper);color:var(--ink);font:800 17px Nunito,sans-serif;cursor:pointer;padding:0}
+.kb button:disabled{cursor:default;opacity:.75}.kb button.no{background:#4a0b0b;color:#c98a8a}.kb button.yes{background:#1f6f5c;color:#fff}
+.taq{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:min(100%,300px);aspect-ratio:1;margin:0 auto;background:rgba(0,0,0,.3);border-radius:10px;padding:3px}
+.tq{border:0;border-radius:6px;background-size:300% 300%;cursor:pointer;position:relative;padding:0}
+.tq i{position:absolute;left:5px;top:3px;font:800 12px Nunito,sans-serif;color:#fff;text-shadow:0 1px 2px #000;font-style:normal}
+.tq.e{background:none;cursor:default}
 </style>
 </head>
 <body>
@@ -232,7 +274,7 @@ function paperHTML(i,anim){
   const m=MSG[i],d=dateOf(i),n=daysTo(d,NOEL);
   const foot=n===0?"C'est Noël !":n===1?"Plus qu'un jour avant Noël !":`Plus que ${n} jours avant Noël`;
   const sign=m[0]==="pn"?`<p class="sig">Le Père Noël</p>`:"";
-  return `<article class="paper k${m[0]}${anim?" open":""}"><div class="art">${ART[m[0]]}</div><div class="ph"><span>${fmt(d)}</span><i>${TAG[m[0]]}</i></div><p class="pt">${esc(m[1])}</p>${sign}<div class="pf">${foot}</div></article>`;
+  return `<article class="paper k${m[0]}${GOLD.has(i)?" gold":""}${anim?" open":""}"><div class="art">${ART[m[0]]}</div><div class="ph"><span>${fmt(d)}</span><i>${TAG[m[0]]}</i></div><p class="pt">${esc(m[1])}</p>${sign}<div class="pf">${foot}</div></article>`;
 }
 function render(anim){
   const t=today(),i=idxOf(t),main=document.getElementById("main"),cnt=document.getElementById("count");
@@ -255,7 +297,7 @@ function render(anim){
     main.innerHTML=`<button class="btn" id="pick">Piocher le papier du jour</button>`;
     document.getElementById("pick").onclick=()=>{
       const jb=document.getElementById("jarbox");jb.classList.remove("shake");void jb.offsetWidth;jb.classList.add("shake");
-      setTimeout(()=>{opened.add(i);ontime.add(i);store("bocal-ontime",[...ontime]);save();render(true)},450);
+      setTimeout(()=>{opened.add(i);ontime.add(i);store("bocal-ontime",[...ontime]);save();render(true);bonusToast(i)},450);
     };
   }
   const n=daysTo(t,NOEL);
@@ -265,7 +307,7 @@ function render(anim){
   for(let k=last-(i<=MSG.length-1?1:0);k>=0;k--){
     const d=dateOf(k);
     items.push(opened.has(k)
-      ?`<li><div class="d"><span class="hi">${ART[MSG[k][0]]}</span>${fmt(d)} · ${TAG[MSG[k][0]]}</div><p>${esc(MSG[k][1])}</p>${notes[k]?`<p class="hn">✎ ${esc(notes[k])}</p>`:""}${MSG[k][0]==="d"?`<button class="hd${defis.has(k)?" on":""}" data-d="${k}" aria-pressed="${defis.has(k)}">${defis.has(k)?"✓ Défi relevé":"☐ J'ai relevé ce défi"}</button>`:""}</li>`
+      ?`<li><div class="d"><span class="hi">${ART[MSG[k][0]]}</span>${fmt(d)} · ${TAG[MSG[k][0]]}</div><p>${esc(MSG[k][1])}</p>${notes[k]?`<p class="hn">✎ ${esc(notes[k])}</p>`:""}${MSG[k][0]==="d"?`<button class="hd${defis.has(k)?" on":""}" data-d="${k}" aria-pressed="${defis.has(k)}">${defis.has(k)?"✓ Défi relevé":"☐ J'ai relevé ce défi"}</button>`:""}${k in STORY_DAY?` <button class="hd" data-story="${STORY_DAY[k]}">📖 L'histoire du mois</button>`:""}</li>`
       :`<li><div class="d">${fmt(d)}</div><button data-k="${k}">Papier oublié : le piocher</button></li>`);
   }
   const h=document.getElementById("history");
@@ -273,6 +315,7 @@ function render(anim){
   h.innerHTML=items.length?`<details${done||wasOpen?" open":""}><summary>Les papiers des jours précédents (${items.length})</summary><ul class="hist">${items.join("")}</ul></details>`:"";
   h.querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>{opened.add(+b.dataset.k);save();render();const dd=document.querySelector("#history details");if(dd)dd.open=true});
   h.querySelectorAll("button[data-d]").forEach(b=>b.onclick=()=>toggleDefi(+b.dataset.d));
+  h.querySelectorAll("button[data-story]").forEach(b=>b.onclick=()=>openStory(+b.dataset.story));
   shownIdx=i;renderExtra(i);
 }
 /* ================= EXTRAS NUMÉRIQUES ================= */
@@ -282,7 +325,9 @@ let ontime=new Set(load("bocal-ontime",[]));   // papiers piochés le jour même
 let defis=new Set(load("bocal-defis",[]));     // défis relevés
 let notes=load("bocal-notes",{});              // petits mots par jour
 let badges=new Set(load("bocal-badges",[]));
-let stats=Object.assign({shares:0,mem:0,cat:0,wrd:0},load("bocal-stats",{}));
+let stats=Object.assign({shares:0,mem:0,cat:0,wrd:0,quiz:0,quizPerfect:0,grid:0,fly:0,simon:0,snowWins:0,taq:0},load("bocal-stats",{}));
+let readStories=new Set(load("bocal-lus",[]));  // histoires lues (mois 0-11)
+let tree=load("bocal-sapin",[]);                // décorations posées sur le sapin
 const saveStats=()=>store("bocal-stats",stats);
 let shownIdx=-999,firstCheck=true;
 const shuffle=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
@@ -308,7 +353,19 @@ const BADGES=[
  ["mem","🧠","Mémoire de renne","Memory en 18 coups max",()=>stats.mem>0&&stats.mem<=18],
  ["cat","🛷","Roi du traîneau","40 points aux cadeaux",()=>stats.cat>=40],
  ["wrd","🔤","As des mots","5 mots sur 5",()=>stats.wrd>=5],
- ["all","🎄","Jusqu'à Noël","Tous les papiers piochés",()=>opened.size>=MSG.length]
+ ["all","🎄","Jusqu'à Noël","Tous les papiers piochés",()=>opened.size>=MSG.length],
+ ["gold","✨","Papier doré","Trouver un papier doré",()=>goldFound()>=1],
+ ["gold6","💰","Chercheur d'or","6 papiers dorés",()=>goldFound()>=6],
+ ["read1","📖","Heure du conte","Lire une histoire",()=>readStories.size>=1],
+ ["read12","📚","Bibliothèque complète","Lire les 12 histoires",()=>readStories.size>=12],
+ ["tree","🌲","Décorateur","15 décos sur le sapin",()=>tree.length>=15],
+ ["deco","🎀","Collectionneur","Toutes les décos spéciales",()=>decoUnlocked().length>=SPECIAL.length+1],
+ ["quiz","🎓","Savant du pôle Nord","Quiz parfait (5 questions ou +)",()=>stats.quizPerfect>0],
+ ["grid","🔎","Œil de lynx","Finir une grille de mots mêlés",()=>stats.grid>0],
+ ["fly","🦌","Pilote de traîneau","15 cheminées au vol de Rodolphe",()=>stats.fly>=15],
+ ["simon","🔔","Oreille musicale","10 notes aux grelots",()=>stats.simon>=10],
+ ["snow","⛄","Sauveur de bonhomme","5 bonshommes sauvés",()=>stats.snowWins>=5],
+ ["taq","🧩","Maître du taquin","Finir le taquin",()=>stats.taq>0]
 ];
 function checkBadges(){
   let changed=false;
@@ -327,7 +384,7 @@ function toggleDefi(k){
 const PH={d:"Comment s'est passé ce défi ?",pn:"Réponds au Père Noël…",f:"Tu le savais ? Ce que ça t'inspire…"};
 function extrasHTML(i){
   const t=MSG[i][0],on=defis.has(i);
-  return `<div class="extras">
+  return bonusHTML(i)+`<div class="extras">
   ${t==="d"?`<button class="chk${on?" on":""}" id="defi" aria-pressed="${on}">${on?"✓ Défi relevé !":"☐ J'ai relevé le défi"}</button>`:""}
   <label class="nl" for="note">✎ Mon petit mot <span style="font-weight:400;color:var(--muted)">(à relire en décembre)</span></label>
   <textarea id="note" maxlength="600" placeholder="${PH[t]}">${esc(notes[i]||"")}</textarea>
@@ -340,6 +397,8 @@ function bindExtras(i){
   n.oninput=()=>{const v=n.value.trim();if(v)notes[i]=n.value;else delete notes[i];store("bocal-notes",notes);sv.textContent="Enregistré ✓";clearTimeout(st);st=setTimeout(()=>sv.textContent="",1500)};
   n.onchange=()=>checkBadges();
   document.getElementById("share").onclick=()=>sharePaper(i);
+  document.querySelectorAll("#main [data-story]").forEach(b=>b.onclick=()=>openStory(+b.dataset.story));
+  document.querySelectorAll("#main [data-g]").forEach(b=>b.onclick=()=>openGame(b.dataset.g));
 }
 
 // --- partage (image + texte) ---
@@ -404,27 +463,32 @@ function renderExtra(i){
   const st=document.getElementById("stats");
   st.innerHTML=i>=0?`<span class="pill">🔥 Série : ${plural(streak(i),"jour")}</span><span class="pill">✅ ${plural(defis.size,"défi")}</span><span class="pill">🏅 ${badges.size}/${BADGES.length}</span>`:"";
   const ex=document.getElementById("extra"),openIds=[...ex.querySelectorAll("details[open]")].map(d=>d.id);
+  const libOpen=STORIES.filter((s,m)=>opened.has(IDX(m+1,1))).length;
   ex.innerHTML=`<h2 class="sec">Jeux de Noël</h2><div class="games">
-   <button class="gt" data-g="mem"><b>🧠</b>Memory<small>${stats.mem?"Record : "+stats.mem+" coups":"Retrouve les paires"}</small></button>
-   <button class="gt" data-g="cat"><b>🛷</b>Pluie de cadeaux<small>${stats.cat?"Record : "+stats.cat+" pts":"Attrape-les tous"}</small></button>
-   <button class="gt" data-g="wrd"><b>🔤</b>Mots mêlés<small>${stats.wrd?"Record : "+stats.wrd+"/5":"Remets les lettres"}</small></button></div>
+   <button class="gt wide" data-g="tree"><b>🎄</b><span>Mon sapin à décorer<small style="display:block">${plural(tree.length,"décoration")} · ${decoUnlocked().length}/${SPECIAL.length+1} décos spéciales</small></span></button>
+   ${GAME_LIST.map(([k,ic,name,sub])=>`<button class="gt" data-g="${k}"><b>${ic}</b>${name}<small>${sub()}</small></button>`).join("")}</div>
+  <details id="dlib"><summary>📚 La bibliothèque du Père Noël (${libOpen}/12)</summary><ul class="lib">${STORIES.map((s,m)=>`<li>${opened.has(IDX(m+1,1))
+     ?`<button class="libb" data-story="${m}">${readStories.has(m)?"✓":"📖"} <b>${cap(MOIS[m])}</b> · ${esc(s.t)}</button>`
+     :`<span class="lock">🔒 <b>${cap(MOIS[m])}</b> · s'ouvre le 1er ${MOIS[m]}</span>`}</li>`).join("")}</ul></details>
   <details id="dbadges"><summary>🏅 Mes badges (${badges.size}/${BADGES.length})</summary><div class="badges">${BADGES.map(([id,ic,name,desc])=>`<div class="bd${badges.has(id)?" on":""}"><b aria-hidden="true">${ic}</b><strong>${name}</strong>${desc}${badges.has(id)?"":'<span class="sr" style="position:absolute;left:-9999px"> (pas encore obtenu)</span>'}</div>`).join("")}</div></details>
   <details id="drem"><summary>⏰ Rappel quotidien</summary><div class="rem">Ajoute un rappel tous les jours dans l'agenda de ton téléphone, jusqu'au 25 décembre 2027.
    <div class="row"><label for="rh">Heure :</label><input type="time" id="rh" value="${esc(load("bocal-heure","08:00"))}"><button class="btn2" id="rbtn">Ajouter à mon agenda</button></div>
    <span style="color:var(--muted);font-size:13px">Sur iPhone, ouvre l'appli dans Safari pour cette étape, puis touche « Ajouter tout ».</span></div></details>`;
   openIds.forEach(id=>{const d=document.getElementById(id);if(d)d.open=true});
   ex.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>openGame(b.dataset.g));
+  ex.querySelectorAll("[data-story]").forEach(b=>b.onclick=()=>openStory(+b.dataset.story));
   document.getElementById("rbtn").onclick=downloadReminder;
 }
 
 // --- jeux ---
 const dlg=document.getElementById("game"),gBody=document.getElementById("gbody");let gStop=null;
-function openGame(k){
+function openDialog(title,run){
   if(gStop){gStop();gStop=null}
-  document.getElementById("gtitle").textContent=GAMES[k].t;
-  if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
-  gStop=GAMES[k].run(gBody)||null;
+  document.getElementById("gtitle").textContent=title;
+  if(!dlg.open){if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")}
+  gBody.scrollTop=0;gStop=run(gBody)||null;
 }
+function openGame(k){openDialog(GAMES[k].t,GAMES[k].run)}
 function endGame(){if(dlg.close)dlg.close();else{dlg.removeAttribute("open");onGameClose()}}
 function onGameClose(){if(gStop){gStop();gStop=null}gBody.innerHTML="";checkBadges();renderExtra(shownIdx)}
 document.getElementById("gclose").onclick=endGame;
@@ -433,7 +497,8 @@ function result(body,big,line,again){
   body.innerHTML=`<div class="res"><b>${big}</b><p>${line}</p></div><div class="grow"><button class="btn2" id="again">Rejouer</button><button class="btn2" id="quit">Fermer</button></div>`;
   body.querySelector("#again").onclick=again;body.querySelector("#quit").onclick=endGame;checkBadges();
 }
-const WORDS=[["SAPIN","On le décore de boules"],["RENNE","Il tire le traîneau"],["LUTIN","Il travaille à l'atelier"],["GUIRLANDE","Elle clignote sur le sapin"],["CADEAU","On le trouve au pied du sapin"],["BOUGIE","Quatre sur la couronne de l'Avent"],["FLOCON","Il n'y en a pas deux pareils"],["ETOILE","Tout en haut du sapin"],["BUCHE","Le dessert du réveillon"],["TRAINEAU","Le véhicule du Père Noël"],["CHEMINEE","Le Père Noël y descend"],["REVEILLON","Le grand repas du 24 au soir"],["CHAUSSETTE","On l'accroche à la cheminée"],["CLEMENTINE","Un agrume de saison"],["NEIGE","Elle tombe en flocons"],["CRECHE","Avec le bœuf et l'âne"],["BONNET","Rouge avec un pompon blanc"],["GRELOT","Il tinte au cou des rennes"],["CANNELLE","L'épice des bredele"],["PAPILLOTE","Chocolat lyonnais avec une blague"],["HOUX","Feuilles piquantes, baies rouges"],["MARRON","Il se grille au coin du feu"],["GUI","On s'embrasse dessous"],["RUBAN","Il ferme le paquet cadeau"]];
+const WORDS=[["SAPIN","On le décore de boules"],["RENNE","Il tire le traîneau"],["LUTIN","Il travaille à l'atelier"],["GUIRLANDE","Elle clignote sur le sapin"],["CADEAU","On le trouve au pied du sapin"],["BOUGIE","Quatre sur la couronne de l'Avent"],["FLOCON","Il n'y en a pas deux pareils"],["ETOILE","Tout en haut du sapin"],["BUCHE","Le dessert du réveillon"],["TRAINEAU","Le véhicule du Père Noël"],["CHEMINEE","Le Père Noël y descend"],["REVEILLON","Le grand repas du 24 au soir"],["CHAUSSETTE","On l'accroche à la cheminée"],["CLEMENTINE","Un agrume de saison"],["NEIGE","Elle tombe en flocons"],["CRECHE","Avec le bœuf et l'âne"],["BONNET","Rouge avec un pompon blanc"],["GRELOT","Il tinte au cou des rennes"],["CANNELLE","L'épice des bredele"],["PAPILLOTE","Chocolat lyonnais avec une blague"],["HOUX","Feuilles piquantes, baies rouges"],["MARRON","Il se grille au coin du feu"],["GUI","On s'embrasse dessous"],["RUBAN","Il ferme le paquet cadeau"],
+["ANGE","Il a des ailes et une auréole"],["BOULE","On l'accroche aux branches"],["CAROTTE","Le nez du bonhomme de neige"],["CHOCOLAT","On le boit bien chaud en hiver"],["COURONNE","Celle de l'Avent porte quatre bougies"],["ECHARPE","Elle tient chaud au cou"],["FEVE","On la cherche dans la galette"],["GALETTE","Celle des rois, en janvier"],["HIVER","La saison de Noël"],["LAPONIE","Le pays du Père Noël, en Finlande"],["LUGE","Pour glisser dans la neige"],["MOUFLE","Un gant sans doigts séparés"],["PANETTONE","Brioche italienne de Noël"],["PATINS","Pour glisser sur la glace"],["PELUCHE","Un doudou tout doux"],["SANTON","Petit personnage de la crèche provençale"],["TRAIN","Un jouet qui fait tchou-tchou"],["IGLOO","Une maison de glace"],["JOUET","Les lutins en fabriquent toute l'année"],["ATELIER","Là où travaillent les lutins"],["BREDELE","Petits biscuits alsaciens"],["DINDE","Un plat du réveillon"],["ORANGE","On la fait sécher pour décorer"],["PAQUET","Un cadeau bien emballé"],["NOUGAT","Un des treize desserts"],["COMETE","Un renne… ou une étoile filante"],["TONNERRE","Le renne le plus grognon"],["LETTRE","On l'écrit au Père Noël"],["CALENDRIER","Celui de l'Avent a 24 cases"],["RODOLPHE","Le renne au nez rouge"],["POLAIRE","L'étoile qui indique le nord"]];
 const GAMES={
  mem:{t:"Memory de Noël",run(body){
    const E=["🎄","🎁","⛄","🦌","🔔","⭐","🍪","🧦"],deck=shuffle([...E,...E]);let first=null,lock=false,moves=0,found=0;
@@ -484,7 +549,7 @@ const GAMES={
    body.querySelector("#cgo").onclick=e=>{e.target.parentNode.remove();if(!running){running=true;raf=requestAnimationFrame(frame)}};
    return stop;
  }},
- wrd:{t:"Mots mêlés de Noël",run(body){
+ wrd:{t:"Lettres mélangées",run(body){
    const set=shuffle(WORDS.slice()).slice(0,5);let n=0,ok=0,picked=[],letters=[],busy=false;
    function setup(){const w=set[n][0];let s;let tries=0;do{s=shuffle(w.split(""));tries++}while(s.join("")===w&&tries<10);letters=s;picked=[];busy=false;show()}
    function show(st){
@@ -506,6 +571,306 @@ const GAMES={
    setup();
  }}
 };
+
+/* ================= BONUS DU BOCAL ================= */
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const rnd=n=>Math.floor(Math.random()*n);
+const IDX=(m,d)=>idxOf(new Date(2027,m-1,d));
+const STORY_DAY={};for(let m=0;m<12;m++)STORY_DAY[IDX(m+1,1)]=m;   // le 1er de chaque mois
+const SPECIAL=[[1,6,"👑","la couronne des rois","l'Épiphanie"],[2,14,"❤️","un cœur","la Saint-Valentin"],[4,1,"🐟","le poisson d'avril","le 1er avril"],[6,21,"🎵","une note de musique","la fête de la musique"],[6,25,"🍰","une part de bûche","le demi-Noël"],[7,14,"🎆","un feu d'artifice","le 14 juillet"],[10,31,"🎃","une citrouille","Halloween"],[11,11,"🏮","une lanterne","la Saint-Martin"],[12,6,"🍪","un pain d'épices","la Saint-Nicolas"],[12,8,"🕯️","une bougie","la Fête des Lumières"],[12,13,"🌟","une couronne de lumière","la Sainte-Lucie"],[12,25,"🎅","le Père Noël en personne","Noël"]]
+  .map(([m,d,e,n,f])=>({i:IDX(m,d),e,n,f,date:`${d===1?"1er":d} ${MOIS[m-1]}`}));
+const SPECIAL_BY={};SPECIAL.forEach(s=>SPECIAL_BY[s.i]=s);
+const GOLD=new Set([17,45,73,102,130,158,190,218,247,275,300,331]);  // 12 papiers dorés cachés
+const goldFound=()=>[...GOLD].filter(k=>opened.has(k)).length;
+const BASE_DECO=["🔴","🟡","🟢","🔵","🎀","🔔","❄️","🍬","⭐"];
+function decoUnlocked(){const u=SPECIAL.filter(s=>opened.has(s.i)).map(s=>s.e);if(goldFound())u.push("✨");return u}
+function bonusHTML(i){
+  let h="";
+  if(i in STORY_DAY){const m=STORY_DAY[i];h+=`<button class="bonus" data-story="${m}"><b>📖 Bonus : l'histoire du mois</b><span>« ${esc(STORIES[m].t)} », racontée par le Père Noël. Touche pour la lire !</span></button>`}
+  if(SPECIAL_BY[i]){const s=SPECIAL_BY[i];h+=`<button class="bonus" data-g="tree"><b>${s.e} Bonus : nouvelle décoration</b><span>Pour ${s.f}, ${s.n} rejoint ta boîte à décorations. Touche pour décorer ton sapin.</span></button>`}
+  if(GOLD.has(i))h+=`<div class="bonus gold"><b>✨ Papier doré !</b><span>Tu as trouvé l'un des 12 papiers dorés cachés dans le bocal (${goldFound()}/12). La poussière d'étoile ✨ brille dans ta boîte à décorations.</span></div>`;
+  return h;
+}
+function bonusToast(i){
+  if(i in STORY_DAY)toast("📖 Une histoire du Père Noël t'attend !");
+  if(SPECIAL_BY[i])toast(`${SPECIAL_BY[i].e} Nouvelle décoration pour ton sapin !`);
+  if(GOLD.has(i))toast("✨ Waouh, un papier doré !");
+}
+
+/* ---- Les 12 histoires : l'année de Pépin ---- */
+const STORIES=[
+{t:"Le nouveau lutin",p:["Assieds-toi bien au chaud : je vais te raconter une histoire qui s'est passée l'an dernier, ici, au pôle Nord. Le premier matin de janvier, quelqu'un a frappé à la porte de l'atelier. Toc, toc, toc. Trois petits coups, tout timides.","Derrière la porte se tenait un lutin pas plus haut qu'une botte de neige, avec un bonnet bien trop grand qui lui tombait sur les yeux. « Bonjour, je m'appelle Pépin. Je voudrais apprendre à fabriquer des jouets. »","Les autres lutins ont souri : personne n'arrive à l'atelier en janvier, tout le monde est fatigué après Noël ! Mais Pépin avait marché trois jours dans la neige pour venir. Alors je lui ai donné un tablier, une tasse de chocolat chaud et un lit près du poêle.","Ce soir-là, avant de s'endormir, Pépin a chuchoté : « Cette année, je deviendrai un vrai lutin du Père Noël. » Je ne savais pas encore à quel point son année allait être extraordinaire. Mais ça, je te le raconterai le mois prochain…"]},
+{t:"Pépin et le renne grognon",p:["Tu te souviens de Pépin, notre petit lutin ? En février, je lui ai confié sa première mission : donner à manger aux rennes chaque matin. Facile, pensait-il.","Mais à l'écurie, il y avait Tonnerre. Tonnerre est le plus grand de mes rennes et, le matin, il est grognon. Très grognon. Dès qu'il a vu Pépin, il a soufflé si fort par les naseaux que le bonnet du lutin s'est envolé.","Pépin aurait pu se fâcher. Au lieu de ça, il est revenu le lendemain avec une carotte. Puis le surlendemain, avec une carotte et une chanson. Le quatrième jour, il a chanté « Vive le vent » en entier, faux du début à la fin.","Et tu sais quoi ? Tonnerre a posé sa grosse tête sur l'épaule de Pépin. Depuis, chaque matin, ils chantent ensemble. Faux, tous les deux. Les autres rennes se bouchent les oreilles, mais moi, je trouve ça très beau."]},
+{t:"L'ours pas comme les autres",p:["En mars, Pépin a enfin eu le droit de fabriquer son tout premier jouet. Il a choisi un ours en peluche. Il a cousu toute la journée, en tirant la langue de concentration.","Le soir, il me l'a montré, très fier. L'ours avait une oreille plus grande que l'autre, un œil bleu, un œil vert et un sourire un peu de travers. Quelques lutins ont pouffé, et Pépin est devenu rouge comme mon manteau.","Il voulait jeter l'ours. Je l'ai arrêté. « Attends, Pépin. Regarde-le bien. Il n'est pas raté : il est unique. Quelque part, un enfant attend exactement cet ours-là. »","Pépin n'avait pas l'air convaincu. Alors j'ai rangé l'ours sur l'étagère des cadeaux de Noël, avec une étiquette où j'ai écrit un prénom. Lequel ? C'est un secret. Tu le découvriras en décembre."]},
+{t:"La tempête de printemps",p:["Au début d'avril, une terrible tempête de neige a soufflé sur le pôle Nord. Le vent hurlait, les fenêtres tremblaient, et toutes les lumières de l'atelier se sont éteintes d'un coup.","Dans le noir, on a entendu un petit cri : Comète, le plus jeune de mes rennes, était resté dehors, perdu dans la tempête. On n'y voyait plus rien, même pas à un mètre.","Pépin a eu une idée. Il a attrapé toutes les guirlandes à piles qu'il a pu trouver, s'en est enroulé de la tête aux pieds, et il est sorti en clignotant comme un sapin de Noël. « Comète ! Suis la lumière ! »","Une heure plus tard, la porte s'est ouverte : Pépin et Comète, couverts de neige et tout grelottants, mais sains et saufs. Mère Noël les a enveloppés dans des couvertures. Depuis ce jour, Comète suit Pépin partout, comme son ombre."]},
+{t:"La lettre bleue",p:["En mai, il arrive très peu de lettres au pôle Nord. Alors quand une enveloppe bleue est tombée dans la boîte, Pépin a couru me l'apporter.","Elle venait d'une petite fille. « Cher Père Noël, je ne veux rien pour moi. Mon grand-père est triste depuis que son vieux train électrique est cassé. Est-ce que tes lutins savent réparer les choses très anciennes ? »","Les lutins ont secoué la tête : à l'atelier, on fabrique des jouets neufs, on ne répare pas les vieux. Mais Pépin a relu la lettre trois fois, puis il a demandé : « Et si on apprenait ? »","Il a passé toutes ses soirées de mai dans la bibliothèque de l'atelier, à étudier de vieux plans de trains. Et sur sa liste, en lettres bien rondes, il a écrit : « Décembre : le train du grand-père. » Il l'a même souligné deux fois."]},
+{t:"Le soleil de minuit",p:["En juin, au pôle Nord, le soleil ne se couche jamais. Il fait jour à midi, jour à minuit, jour tout le temps. Pépin, lui, n'arrivait plus à dormir.","Une nuit, une nuit toute claire, je l'ai trouvé assis sur le toit de l'atelier. « Père Noël, comment vous faites pour livrer le monde entier en une seule nuit ? Moi, je n'arrive même pas à finir un ours en une semaine. »","Je me suis assis à côté de lui. « Je vais te dire un secret, Pépin. Je n'y arrive pas tout seul. Il y a les rennes, les lutins, Mère Noël… et la magie de Noël. Elle grandit chaque fois que quelqu'un fait quelque chose de gentil. Et cette année, tu en as fait beaucoup. »","Pépin a souri. Nous sommes restés là longtemps, à regarder le soleil tourner autour de l'horizon sans jamais se cacher. Ce soir-là, j'ai eu l'impression que la magie de Noël brillait un peu plus fort que d'habitude."]},
+{t:"Les vacances au bord du lac",p:["En juillet, l'atelier ferme et les lutins partent en vacances. Pépin, lui, n'avait nulle part où aller. Alors Mère Noël et moi l'avons emmené avec nous, au bord d'un grand lac.","Pépin n'avait jamais vu d'herbe verte, ni de fleurs, ni de papillons. Il courait partout en criant : « Père Noël ! La neige est devenue verte ! » Mère Noël a ri si fort qu'elle en a renversé son thé.","Le soir, il a goûté sa première glace. Il l'a trouvée délicieuse, mais il ne comprenait pas pourquoi elle fondait : « Au pôle Nord, la glace reste dure toute l'année ! » Il en a mangé quatre, pour être sûr d'avoir bien compris.","La dernière nuit, il m'a dit tout bas : « C'est la première fois que je pars en vacances en famille. » Puis il s'est endormi dans la barque, son bonnet trop grand sur les yeux. Moi, j'ai fait semblant d'avoir une poussière dans l'œil."]},
+{t:"La pièce manquante",p:["En août, Pépin s'est enfin attaqué au train du grand-père. La famille nous l'avait envoyé par la poste, bien emballé. Quand Pépin a ouvert le carton, il a eu un choc.","Le train était très, très vieux. La locomotive était cabossée, la peinture effacée et, surtout, il manquait une pièce : la petite cheminée de la locomotive. Impossible d'en trouver une pareille dans tout le pôle Nord.","Pépin a cherché partout : dans les tiroirs, dans les greniers, dans les vieilles boîtes. Rien. Il était si découragé qu'il a failli abandonner. C'est Tonnerre, le renne grognon, qui a trouvé la solution… en éternuant sur la boîte à couture de Mère Noël.","Un dé à coudre en argent a roulé par terre. Posé à l'envers, il avait exactement la forme d'une petite cheminée ! Pépin l'a poli, peint et fixé sur la locomotive. Mère Noël a dit qu'elle n'avait jamais autant aimé un de ses dés à coudre."]},
+{t:"La grande annonce",p:["En septembre, les lutins sont rentrés de vacances et l'atelier s'est remis à ronronner. Cette année-là, j'ai fait une annonce : le lutin qui aurait le plus aidé les autres viendrait avec moi dans le traîneau, la nuit de Noël.","Tout le monde s'est mis à travailler dur. Certains voulaient se faire remarquer et chantaient très fort quand je passais près de leur établi. Pépin, lui, n'a rien changé.","Il a aidé une lutine à démêler ses rubans, un autre à retrouver son marteau, et les lutins du courrier à trier les lettres jusque tard dans la nuit. Toujours sans rien dire, comme le font les vrais lutins.","Moi, je le voyais faire. Je note tout dans mon grand livre, tu sais. Même les petites choses. Surtout les petites choses."]},
+{t:"La mission secrète",p:["En octobre, Mère Noël a pris Pépin à part. « J'ai besoin de toi pour une mission secrète. Le Père Noël ne doit rien savoir. » Pépin a promis, la main sur le cœur.","Tous les soirs, ils se retrouvaient dans la cuisine, porte fermée. On entendait des chuchotements, des rires, et ça sentait très fort la cannelle. Moi, je faisais semblant de ne rien remarquer. Ce n'était pas facile.","Un soir, j'ai trouvé une plume rouge sur le bonnet de Pépin et de la farine jusque dans ses oreilles. « Tu as fait de la pâtisserie, Pépin ? — Pas du tout, Père Noël ! » Il ment très mal. C'est une grande qualité.","Je ne savais toujours pas ce qu'ils préparaient. Mais Mère Noël avait l'air très contente d'elle, et Pépin gloussait dès que je passais devant la cuisine. J'allais le découvrir en décembre…"]},
+{t:"Le traîneau en panne",p:["En novembre, catastrophe : pendant un vol d'entraînement, le traîneau a fait un drôle de bruit, puis il s'est posé tout seul dans la neige. Plus moyen de le faire décoller. Et Noël approchait !","Les meilleurs lutins mécaniciens ont tout démonté : les patins, les grelots, le siège, les sacs. Ils n'ont rien trouvé. Les rennes tournaient en rond, très inquiets. Même le nez de Rodolphe pâlissait.","C'est Pépin qui a eu l'idée. « Et si ce n'était pas une panne de mécanique, mais une panne de magie ? » Il a demandé à tout l'atelier d'écrire, sur un petit papier, un souvenir heureux de l'année. Puis il a glissé tous les papiers sous le siège du traîneau.","Le lendemain matin, le traîneau s'est soulevé tout seul, à un mètre du sol, en faisant tinter tous ses grelots. Tu vois, les petits papiers ont beaucoup de pouvoir. Toi qui en pioches un chaque jour, tu le sais déjà."]},
+{t:"La nuit de Noël",p:["Nous voici en décembre, le plus beau des mois. Il est temps de te raconter la fin de l'histoire. La veille de Noël, qui est monté avec moi dans le traîneau ? Pépin, bien sûr ! Tout l'atelier avait voté pour lui. Même Tonnerre avait levé un sabot.","Avant le départ, Mère Noël a dévoilé son secret : un manteau rouge à la taille de Pépin, une plume rouge pour son bonnet et des biscuits à la cannelle pour la route. Voilà ce qu'ils préparaient en cachette depuis octobre !","Cette nuit-là, Pépin a déposé lui-même deux cadeaux. Le vieux train, au pied du sapin du grand-père, avec sa petite cheminée en dé à coudre. Et l'ours à l'œil bleu et à l'œil vert, chez un enfant qui l'a serré dans ses bras comme s'il l'attendait depuis toujours. Sur l'étiquette, il y avait son prénom.","Au retour, Pépin s'est endormi contre mon épaule, le bonnet sur les yeux. Et moi, j'ai pensé à toi, qui as attendu Noël avec nous toute l'année. Merci. Il y aura toujours une place dans le traîneau pour ceux qui gardent la magie de Noël dans leur cœur. Joyeux Noël !"]}
+];
+function openStory(m){
+  const S=STORIES[m];
+  openDialog("📖 "+S.t,body=>{
+    let p=0,speaking=false,tok=0;
+    const canSpeak="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
+    const stopSpeak=()=>{speaking=false;tok++;if(canSpeak)speechSynthesis.cancel()};
+    function say(){
+      const my=++tok,u=new SpeechSynthesisUtterance(S.p[p]);u.lang="fr-FR";u.rate=.95;
+      const v=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));if(v.length)u.voice=v.find(x=>/fr-FR/i.test(x.lang))||v[0];
+      u.onend=()=>{if(my!==tok||!speaking)return;if(p<S.p.length-1){p++;show();say()}else{speaking=false;show()}};
+      speechSynthesis.cancel();speechSynthesis.speak(u);
+    }
+    function show(){
+      if(p===S.p.length-1&&!readStories.has(m)){readStories.add(m);store("bocal-lus",[...readStories]);checkBadges()}
+      body.innerHTML=`<p class="gs">${cap(MOIS[m])} · page ${p+1} / ${S.p.length}</p>
+      <div class="story">${p===0?`<div class="sart">${ART.pn}</div>`:""}<p>${esc(S.p[p])}</p>${p===S.p.length-1?'<p class="sig">Le Père Noël</p>':""}</div>
+      <div class="grow"><button class="btn2" id="sp"${p?"":" disabled"}>←</button>${canSpeak?`<button class="btn2" id="ss">${speaking?"■ Arrêter":"🔊 Écouter"}</button>`:""}<button class="btn2" id="sn">${p<S.p.length-1?"Suivante →":"Fermer"}</button></div>`;
+      body.querySelector("#sp").onclick=()=>{if(p>0){stopSpeak();p--;show()}};
+      body.querySelector("#sn").onclick=()=>{if(p<S.p.length-1){stopSpeak();p++;show()}else endGame()};
+      const ss=body.querySelector("#ss");if(ss)ss.onclick=()=>{if(speaking){stopSpeak();show()}else{speaking=true;show();say()}};
+    }
+    show();
+    return stopSpeak;
+  });
+}
+
+/* ---- Nouveaux jeux ---- */
+const fmtTime=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const GAME_LIST=[
+ ["mem","🧠","Memory",()=>stats.mem?`Record : ${stats.mem} coups`:"Retrouve les paires"],
+ ["cat","🛷","Pluie de cadeaux",()=>stats.cat?`Record : ${stats.cat} pts`:"Attrape-les tous"],
+ ["wrd","🔤","Lettres mélangées",()=>stats.wrd?`Record : ${stats.wrd}/5`:"Remets les lettres"],
+ ["quiz","🎓","Quiz du bocal",()=>stats.quiz?`Record : ${stats.quiz} bonnes rép.`:"Sur tes papiers"],
+ ["grid","🔎","Mots mêlés",()=>stats.grid?`Record : ${fmtTime(stats.grid)}`:"8 mots cachés"],
+ ["fly","🦌","Vol de Rodolphe",()=>stats.fly?`Record : ${stats.fly}`:"Évite les cheminées"],
+ ["simon","🔔","Grelots des lutins",()=>stats.simon?`Record : ${stats.simon} notes`:"Répète la mélodie"],
+ ["snow","⛄","Bonhomme de neige",()=>stats.snowWins?`${stats.snowWins} sauvé${stats.snowWins>1?"s":""}`:"Devine le mot"],
+ ["taq","🧩","Taquin",()=>stats.taq?`Record : ${stats.taq} coups`:"Remets l'image"]
+];
+const STOPW=new Set(["Noël","Père","Mère","Saint","Sainte","Sir","Dr","Église","Églises","Évangile","Évangiles","Christ","Jésus","Rois","Avent","Nouvel","An","Fête","Marie","Joseph"]);
+function properNouns(t){
+  const re=/[A-ZÀÂÄÇÉÈÊËÎÏÔÖÙÛÜ][a-zàâäçéèêëîïôöùûüœ-]{2,}/g,out=[];let m;
+  while((m=re.exec(t))){const before=t.slice(0,m.index).trim();if(!before||/[.!?:]$/.test(before))continue;if(!STOPW.has(m[0]))out.push(m[0])}
+  return out;
+}
+const ALL_NAMES=[...new Set(MSG.filter(m=>m[0]==="f").reduce((a,m)=>a.concat(properNouns(m[1])),[]))];
+function makeQ(t){
+  const mk=(ans,wrong)=>({text:t.replace(ans,"_____"),ans,opts:shuffle([ans].concat(wrong))});
+  let m=t.match(/\b(1\d{3}|20\d{2})\b/);
+  if(m){const y=+m[1];return mk(m[1],shuffle([-60,-35,-15,-8,9,22,40,75]).slice(0,3).map(d=>String(y+d)))}
+  m=t.match(/(^|\s)(\d{1,3})(\s|$)/);
+  if(m){const n=+m[2],day=new RegExp("^\\s*(1er\\s+)?("+MOIS.join("|")+")").test(t.slice(m.index+m[0].length-1));
+    const c=[...new Set([n+1,n+2,n+3,n-1,n-2,n*2,n+10].filter(x=>x>0&&x!==n&&(!day||x<=31)))];return mk(m[2],shuffle(c).slice(0,3).map(String))}
+  const names=properNouns(t);
+  if(names.length){const a=names[rnd(names.length)],w=shuffle(ALL_NAMES.filter(x=>names.indexOf(x)<0)).slice(0,3);if(w.length===3)return mk(a,w)}
+  return null;
+}
+const TREE_SVG=`<svg viewBox="0 0 300 360" aria-hidden="true"><ellipse cx="150" cy="342" rx="125" ry="14" fill="#fff" opacity=".9"/><rect x="132" y="296" width="36" height="46" rx="4" fill="#7a4a22"/><polygon points="150,26 62,150 238,150" fill="#23855a"/><polygon points="150,92 42,232 258,232" fill="#1d7550"/><polygon points="150,166 24,310 276,310" fill="#166244"/><path d="M95 150 Q150 175 205 150 M75 232 Q150 262 225 232" stroke="#f3c969" stroke-width="3" fill="none" opacity=".55"/></svg>`;
+const svgData=(s,w,h)=>"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s.replace("<svg ",`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" `));
+const TAQ_IMG=svgData(`<svg viewBox="0 0 300 300"><rect width="300" height="300" fill="#b3121b"/>${Array.from({length:40},(_,k)=>`<circle cx="${(k*67)%300}" cy="${(k*113)%300}" r="${2+k%3}" fill="#fff" opacity=".7"/>`).join("")}${ART.pn.replace('<svg viewBox="0 0 120 124"','<svg x="55" y="20" width="190" height="196" viewBox="0 0 120 124"')}<rect x="0" y="232" width="300" height="68" fill="#8a0c16"/><text x="150" y="278" text-anchor="middle" font-family="Georgia,serif" font-weight="800" font-size="34" fill="#f3c969">Joyeux Noël</text></svg>`,300,300);
+
+Object.assign(GAMES,{
+ /* --- Mon sapin --- */
+ tree:{t:"Mon sapin",run(body){
+   const un=new Set(BASE_DECO.concat(decoUnlocked())),all=BASE_DECO.concat(SPECIAL.map(s=>s.e),["✨"]);let sel=BASE_DECO[0];
+   const saveTree=()=>{store("bocal-sapin",tree);checkBadges()};
+   body.innerHTML=`<div class="treebox" id="tb">${TREE_SVG}</div>
+   <div class="pal">${all.map((e,k)=>un.has(e)?`<button class="pe${e===sel?" on":""}" data-e="${e}" aria-label="Décoration ${e}">${e}</button>`:`<button class="pe lk" data-k="${k}" aria-label="Décoration verrouillée">🔒</button>`).join("")}</div>
+   <p class="gh">Choisis une décoration, puis touche le sapin. Touche une décoration posée pour la retirer.</p>
+   <div class="grow" style="margin-top:10px"><button class="btn2" id="tclr">Tout enlever</button><button class="btn2" id="tsh">↗ Partager</button></div>`;
+   const tb=body.querySelector("#tb");
+   const draw=()=>{tb.querySelectorAll(".orn").forEach(o=>o.remove());tree.forEach((o,k)=>{const s=document.createElement("span");s.className="orn";s.textContent=o.e;s.style.left=o.x+"%";s.style.top=o.y+"%";s.dataset.k=k;tb.appendChild(s)})};
+   draw();
+   tb.onclick=e=>{
+     const o=e.target.closest(".orn");
+     if(o){tree.splice(+o.dataset.k,1);saveTree();draw();return}
+     if(tree.length>=80){toast("Le sapin est plein !");return}
+     const r=tb.getBoundingClientRect();tree.push({e:sel,x:Math.round((e.clientX-r.left)/r.width*1000)/10,y:Math.round((e.clientY-r.top)/r.height*1000)/10});saveTree();draw();
+   };
+   body.querySelectorAll(".pe").forEach(b=>b.onclick=()=>{
+     if(b.classList.contains("lk")){const k=+b.dataset.k,s=k<BASE_DECO.length+SPECIAL.length?SPECIAL[k-BASE_DECO.length]:null;
+       toast(s?`🔒 Se débloque le ${s.date} (${s.f})`:"🔒 Se débloque avec un papier doré");return}
+     sel=b.dataset.e;body.querySelectorAll(".pe").forEach(x=>x.classList.toggle("on",x===b));
+   });
+   body.querySelector("#tclr").onclick=()=>{if(tree.length&&confirm("Enlever toutes les décorations du sapin ?")){tree=[];saveTree();draw()}};
+   body.querySelector("#tsh").onclick=async()=>{
+     const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d");
+     const g=x.createRadialGradient(540,0,80,540,400,1300);g.addColorStop(0,"#b3121b");g.addColorStop(1,"#5e0810");x.fillStyle=g;x.fillRect(0,0,1080,1350);
+     x.fillStyle="rgba(255,255,255,.55)";for(let k=0;k<70;k++){x.beginPath();x.arc((k*389)%1080,(k*577)%1350,2+(k%4),0,7);x.fill()}
+     try{await document.fonts.load('800 64px Fraunces')}catch(e){}
+     x.textAlign="center";x.fillStyle="#fff";x.font='800 68px Fraunces, Georgia, serif';x.fillText("Mon sapin de Noël",540,130);
+     const W=840,H=1008,X=120,Y=200;
+     try{const im=new Image();await new Promise((ok,ko)=>{im.onload=ok;im.onerror=ko;im.src=svgData(TREE_SVG,W,H)});x.drawImage(im,X,Y,W,H)}catch(e){}
+     x.textBaseline="middle";x.font="74px serif";tree.forEach(o=>x.fillText(o.e,X+o.x/100*W,Y+o.y/100*H));
+     x.textBaseline="alphabetic";x.fillStyle="#f3c969";x.font='700 38px Nunito, sans-serif';x.fillText("Le bocal de Noël",540,1300);
+     const blob=await new Promise(r=>c.toBlob(r,"image/png")),file=new File([blob],"mon-sapin.png",{type:"image/png"});
+     try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:"Mon sapin de Noël 🎄"});return}}catch(e){if(e&&e.name==="AbortError")return}
+     const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="mon-sapin.png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Image du sapin téléchargée 🎄");
+   };
+ }},
+ /* --- Quiz du bocal --- */
+ quiz:{t:"Quiz du bocal",run(body){
+   const qs=shuffle([...opened].filter(k=>MSG[k]&&MSG[k][0]==="f").map(k=>makeQ(MSG[k][1])).filter(Boolean)).slice(0,8);
+   if(qs.length<3){body.innerHTML=`<div class="res"><b>📜</b><p>Le quiz se remplit avec les « Le saviez-tu ? » que tu pioches dans le bocal. Il t'en faut au moins 3 (tu en as ${qs.length}). Reviens dans quelques jours !</p></div><div class="grow"><button class="btn2" id="quit">Fermer</button></div>`;body.querySelector("#quit").onclick=endGame;return}
+   let n=0,ok=0;
+   function show(){
+     const q=qs[n];
+     body.innerHTML=`<p class="gs">Question ${n+1} / ${qs.length} · Bonnes réponses : ${ok}</p><p class="gh" style="margin:0 0 6px">Complète le fait que tu as pioché :</p>
+     <div class="qt">${esc(q.text).replace("_____",'<span style="color:#c8102e">_____</span>')}</div>
+     <div class="qo">${q.opts.map(o=>`<button class="qb" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="grow" style="margin-top:12px" id="qn"></div>`;
+     body.querySelectorAll(".qb").forEach(b=>b.onclick=()=>{
+       if(body.querySelector(".qb.good"))return;
+       const right=b.dataset.o===q.ans;if(right)ok++;
+       body.querySelectorAll(".qb").forEach(x=>{if(x.dataset.o===q.ans)x.classList.add("good");else if(x===b)x.classList.add("bad")});
+       body.querySelector("#qn").innerHTML=`<button class="btn2" id="qnext">${n<qs.length-1?"Question suivante →":"Voir mon score"}</button>`;
+       body.querySelector("#qnext").onclick=()=>{n++;if(n<qs.length)show();else end()};
+     });
+   }
+   function end(){
+     if(ok>stats.quiz)stats.quiz=ok;if(ok===qs.length&&qs.length>=5)stats.quizPerfect=1;saveStats();
+     result(body,`${ok} / ${qs.length}`,ok===qs.length?"Sans faute, bravo ! 🎉":"Relis tes papiers et retente ta chance !",()=>GAMES.quiz.run(body));
+   }
+   show();
+ }},
+ /* --- Mots mêlés (grille) --- */
+ grid:{t:"Mots mêlés",run(body){
+   const N=10,DIRS=[[1,0],[0,1],[1,1],[1,-1]];let G,placed;
+   for(let a=0;a<40;a++){
+     G=Array.from({length:N},()=>Array(N).fill(""));placed=[];
+     for(const w of shuffle(WORDS.map(x=>x[0]).filter(w=>w.length>=4&&w.length<=N))){
+       if(placed.length>=8)break;
+       if(placed.some(p=>p.w.indexOf(w)>=0||w.indexOf(p.w)>=0))continue;
+       for(let t=0;t<80;t++){
+         const d=DIRS[rnd(4)],x0=rnd(N),y0=rnd(N),x1=x0+d[0]*(w.length-1),y1=y0+d[1]*(w.length-1);
+         if(x1<0||x1>=N||y1<0||y1>=N)continue;
+         let okp=true;for(let k=0;k<w.length;k++){const c=G[y0+d[1]*k][x0+d[0]*k];if(c&&c!==w[k]){okp=false;break}}
+         if(!okp)continue;for(let k=0;k<w.length;k++)G[y0+d[1]*k][x0+d[0]*k]=w[k];
+         placed.push({w,x0,y0,x1,y1,found:-1});break;
+       }
+     }
+     if(placed.length>=8)break;
+   }
+   const AL="AAABCDEEEEFGHIILLMNNOOPRRSSTTUUV";for(const row of G)for(let k=0;k<N;k++)if(!row[k])row[k]=AL[rnd(AL.length)];
+   const t0=Date.now();let found=0,start=null,cur=[];
+   body.innerHTML=`<p class="gs" id="gg">0 / ${placed.length} mots</p><div class="wgrid" id="wg">${G.map((row,y)=>row.map((c,x)=>`<div class="gc" data-x="${x}" data-y="${y}">${c}</div>`).join("")).join("")}</div>
+   <div class="wl">${placed.map((p,k)=>`<span id="w${k}">${p.w}</span>`).join("")}</div><p class="gh">Fais glisser ton doigt sur un mot (en ligne droite ou en diagonale).</p>`;
+   const wg=body.querySelector("#wg"),cell=(x,y)=>wg.children[y*N+x];
+   const at=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);return el&&el.classList.contains("gc")?[+el.dataset.x,+el.dataset.y]:null};
+   const line=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1];if(dx&&dy&&Math.abs(dx)!==Math.abs(dy))return null;const n=Math.max(Math.abs(dx),Math.abs(dy)),sx=Math.sign(dx),sy=Math.sign(dy),r=[];for(let k=0;k<=n;k++)r.push([a[0]+sx*k,a[1]+sy*k]);return r};
+   const paint=()=>{wg.querySelectorAll(".sel").forEach(c=>c.classList.remove("sel"));cur.forEach(([x,y])=>cell(x,y).classList.add("sel"))};
+   wg.onpointerdown=e=>{const p=at(e);if(!p)return;e.preventDefault();start=p;cur=[p];paint();try{wg.setPointerCapture(e.pointerId)}catch(_){}};
+   wg.onpointermove=e=>{if(!start)return;const p=at(e);if(!p)return;const l=line(start,p);if(l){cur=l;paint()}};
+   wg.onpointerup=wg.onpointercancel=()=>{
+     if(!start)return;const a=cur[0],b=cur[cur.length-1];start=null;
+     const k=placed.findIndex(p=>p.found<0&&((p.x0===a[0]&&p.y0===a[1]&&p.x1===b[0]&&p.y1===b[1])||(p.x0===b[0]&&p.y0===b[1]&&p.x1===a[0]&&p.y1===a[1])));
+     if(k>=0){placed[k].found=found;cur.forEach(([x,y])=>cell(x,y).classList.add("f"+(found%8)));body.querySelector("#w"+k).classList.add("ok");found++;
+       body.querySelector("#gg").textContent=`${found} / ${placed.length} mots`;
+       if(found===placed.length){const s=Math.round((Date.now()-t0)/1000),rec=!stats.grid||s<stats.grid;if(rec){stats.grid=s;saveStats()}
+         setTimeout(()=>result(body,fmtTime(s),rec?"Nouveau record ! 🎉":"Record : "+fmtTime(stats.grid),()=>GAMES.grid.run(body)),500)}}
+     cur=[];paint();
+   };
+ }},
+ /* --- Le vol de Rodolphe --- */
+ fly:{t:"Le vol de Rodolphe",run(body){
+   body.innerHTML=`<p class="gs" id="fs">Cheminées : 0</p><canvas class="cc" id="fc" style="height:400px"></canvas><p class="gh">Touche l'écran (ou la barre d'espace) pour faire voler Rodolphe entre les cheminées.</p>`;
+   const cv=body.querySelector("#fc"),x=cv.getContext("2d"),dpr=Math.min(2,devicePixelRatio||1),W=cv.clientWidth||320,H=cv.clientHeight||400;
+   cv.width=W*dpr;cv.height=H*dpr;x.scale(dpr,dpr);
+   let y,v,pipes,score,state="ready",last=0,acc=0,raf=0;const GAP=150,PW=56,BX=80;
+   const reset=()=>{y=H/2;v=0;pipes=[];score=0;acc=1.2;state="ready"};reset();
+   const fs=body.querySelector("#fs");
+   const flap=()=>{if(state==="over")return;if(state==="ready"){state="play";last=0;raf=requestAnimationFrame(frame)}v=-310};
+   cv.addEventListener("pointerdown",e=>{e.preventDefault();flap()});
+   const kd=e=>{if(e.code==="Space"||e.key===" "){e.preventDefault();flap()}};addEventListener("keydown",kd);
+   function draw(){
+     x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.6)";for(let k=0;k<30;k++){x.beginPath();x.arc((k*97+W*10-(score*30+k*7))%W,(k*53)%(H-60),1+k%2,0,7);x.fill()}
+     x.fillStyle="#f4f7fb";x.fillRect(0,H-16,W,16);
+     for(const p of pipes){
+       x.fillStyle="#8b3a2b";x.fillRect(p.x,p.top+GAP,PW,H-p.top-GAP);x.fillStyle="#a8473a";for(let r=p.top+GAP+12;r<H;r+=16)x.fillRect(p.x,r,PW,2);
+       x.fillStyle="#fff";x.fillRect(p.x-5,p.top+GAP,PW+10,12);
+       x.fillStyle="rgba(220,230,245,.92)";x.beginPath();x.moveTo(p.x-6,0);x.lineTo(p.x+PW+6,0);x.lineTo(p.x+PW+6,p.top-14);
+       for(let k=0;k<4;k++){const cx=p.x+PW+6-(k+.5)*(PW+12)/4;x.lineTo(cx+6,p.top-14);x.lineTo(cx,p.top);x.lineTo(cx-6,p.top-14)}x.lineTo(p.x-6,p.top-14);x.closePath();x.fill();
+     }
+     x.save();x.translate(BX,y);x.rotate(Math.max(-.5,Math.min(.6,v/600)));x.textAlign="center";x.textBaseline="middle";x.font="38px serif";x.fillText("🦌",0,0);x.restore();
+     if(state==="ready"){x.fillStyle="#fff";x.font="bold 20px Nunito, sans-serif";x.textAlign="center";x.fillText("Touche pour décoller !",W/2,H/2-60)}
+   }
+   function frame(ts){
+     const dt=Math.min(.035,(ts-(last||ts))/1000);last=ts;
+     v+=900*dt;y+=v*dt;acc+=dt;
+     if(acc>1.55){acc=0;pipes.push({x:W,top:40+Math.random()*(H-GAP-110),passed:false})}
+     for(const p of pipes){p.x-=150*dt;if(!p.passed&&p.x+PW<BX-16){p.passed=true;score++;fs.textContent="Cheminées : "+score}}
+     pipes=pipes.filter(p=>p.x>-PW-10);
+     const hit=y>H-30||y<10||pipes.some(p=>BX+15>p.x-5&&BX-15<p.x+PW+5&&(y-14<p.top||y+14>p.top+GAP));
+     draw();
+     if(hit){state="over";cancelAnimationFrame(raf);const rec=score>stats.fly;if(rec){stats.fly=score;saveStats()}
+       setTimeout(()=>{result(body,plural(score,"cheminée"),rec?"Nouveau record ! 🎉":"Record : "+stats.fly,()=>{stop();gStop=GAMES.fly.run(body)})},500);return}
+     raf=requestAnimationFrame(frame);
+   }
+   function stop(){cancelAnimationFrame(raf);removeEventListener("keydown",kd)}
+   draw();return stop;
+ }},
+ /* --- Les grelots des lutins (mémoire musicale) --- */
+ simon:{t:"Les grelots des lutins",run(body){
+   const COL=["#c8102e","#1f6f5c","#e0a83a","#2a5fa8"],FR=[523.25,659.25,783.99,1046.5];let ac=null,seq=[],pos=0,busy=true,timers=[];
+   body.innerHTML=`<p class="gs" id="ms">Écoute bien…</p><div class="bells">${COL.map((c,k)=>`<button class="bell" data-k="${k}" style="background:${c}" aria-label="Grelot ${k+1}">🔔</button>`).join("")}</div>
+   <p class="gh">Les grelots jouent une mélodie : répète-la dans le même ordre. Elle s'allonge d'une note à chaque tour.</p><div class="grow" style="margin-top:12px"><button class="btn2" id="mgo">C'est parti !</button></div>`;
+   const bells=[...body.querySelectorAll(".bell")],ms=body.querySelector("#ms");
+   function tone(k,d){if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=FR[k];o2.type="sine";o2.frequency.value=FR[k]*2.01;
+     g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);o2.connect(g);g.connect(ac.destination);o.start(t);o2.start(t);o.stop(t+d);o2.stop(t+d)}
+   function lit(k,d){bells[k].classList.add("lit");tone(k,d/1000+.25);timers.push(setTimeout(()=>bells[k].classList.remove("lit"),d))}
+   function play(){busy=true;ms.textContent=`Écoute bien… (${seq.length} note${seq.length>1?"s":""})`;const sp=Math.max(280,600-seq.length*25);
+     seq.forEach((k,j)=>timers.push(setTimeout(()=>lit(k,sp*.7),400+j*sp)));timers.push(setTimeout(()=>{busy=false;pos=0;ms.textContent="À toi !"},400+seq.length*sp))}
+   function next(){seq.push(rnd(4));play()}
+   bells.forEach(b=>b.onclick=()=>{if(busy)return;const k=+b.dataset.k;lit(k,250);
+     if(k!==seq[pos]){busy=true;const sc=seq.length-1,rec=sc>stats.simon;if(rec){stats.simon=sc;saveStats()}
+       timers.push(setTimeout(()=>result(body,plural(sc,"note"),rec?"Nouveau record ! 🎉":"Record : "+stats.simon+" notes",()=>{stop();gStop=GAMES.simon.run(body)}),600));return}
+     pos++;if(pos===seq.length){busy=true;ms.textContent="Bravo !";timers.push(setTimeout(next,800))}});
+   body.querySelector("#mgo").onclick=e=>{e.target.parentNode.remove();try{ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume()}catch(_){}next()};
+   function stop(){timers.forEach(clearTimeout);timers=[];if(ac&&ac.close)try{ac.close()}catch(_){}}
+   return stop;
+ }},
+ /* --- Le bonhomme de neige (pendu) --- */
+ snow:{t:"Sauve le bonhomme de neige",run(body){
+   const pick=WORDS[rnd(WORDS.length)],w=pick[0],MAX=6;let err=0,got=new Set(),done=false;
+   const SM=`<svg class="sm" viewBox="0 -10 180 210" aria-hidden="true"><ellipse id="pud" cx="90" cy="190" rx="40" ry="7" fill="#cfe4f7"/>
+    <g id="bod"><circle cx="90" cy="150" r="38" fill="#fff"/><circle cx="90" cy="90" r="28" fill="#fff"/><circle cx="90" cy="45" r="22" fill="#fff"/></g>
+    <g class="p" id="p5"><circle cx="82" cy="41" r="3" fill="#222"/><circle cx="98" cy="41" r="3" fill="#222"/><path d="M80 54 q10 7 20 0" stroke="#222" stroke-width="2.5" fill="none"/></g>
+    <g class="p" id="p4"><circle cx="90" cy="82" r="3.5" fill="#222"/><circle cx="90" cy="96" r="3.5" fill="#222"/><circle cx="90" cy="140" r="4" fill="#222"/></g>
+    <g class="p" id="p3"><path d="M64 88 L28 70 M116 88 L152 70" stroke="#6b4423" stroke-width="4" stroke-linecap="round"/></g>
+    <g class="p" id="p2"><path d="M90 47 L116 52 L90 52Z" fill="#f08a24"/></g>
+    <g class="p" id="p1"><path d="M66 64 Q90 74 114 64 L114 72 Q90 82 66 72Z" fill="#c8102e"/><path d="M104 70 l6 22 l8 -2 l-6 -22z" fill="#c8102e"/></g>
+    <g class="p" id="p0"><rect x="68" y="20" width="44" height="6" rx="2" fill="#222"/><rect x="75" y="-6" width="30" height="28" rx="3" fill="#222"/><rect x="75" y="14" width="30" height="5" fill="#c8102e"/></g></svg>`;
+   body.innerHTML=`<p class="gs" id="sg">Erreurs : 0 / ${MAX}</p>${SM}<p class="clue">${esc(pick[1])}</p><div class="slots" id="sw"></div><div class="kb" id="kb">${"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(c=>`<button data-c="${c}">${c}</button>`).join("")}</div>`;
+   const sw=body.querySelector("#sw"),showWord=()=>{sw.innerHTML=w.split("").map(c=>`<span class="slot">${got.has(c)?c:""}</span>`).join("")};showWord();
+   body.querySelectorAll("#kb button").forEach(b=>b.onclick=()=>{
+     if(done)return;const c=b.dataset.c;b.disabled=true;
+     if(w.indexOf(c)>=0){b.classList.add("yes");got.add(c);showWord();if(w.split("").every(ch=>got.has(ch))){done=true;stats.snowWins++;saveStats();sw.classList.add("good");
+       setTimeout(()=>result(body,"Sauvé ! ⛄",`Le bonhomme de neige te dit merci. (${plural(stats.snowWins,"bonhomme")} sauvé${stats.snowWins>1?"s":""})`,()=>GAMES.snow.run(body)),900)}}
+     else{b.classList.add("no");const part=body.querySelector("#p"+err);if(part)part.classList.add("melt");err++;
+       body.querySelector("#sg").textContent=`Erreurs : ${err} / ${MAX}`;body.querySelector("#pud").setAttribute("rx",40+err*10);
+       body.querySelector("#bod").style.transform=`translateY(${err*3}px) scaleY(${1-err*.04})`;body.querySelector("#bod").style.transformOrigin="90px 190px";
+       if(err>=MAX){done=true;got=new Set(w.split(""));showWord();setTimeout(()=>result(body,"Il a fondu… 💧",`Le mot était ${w}.`,()=>GAMES.snow.run(body)),1200)}}
+   });
+ }},
+ /* --- Taquin --- */
+ taq:{t:"Le taquin du traîneau",run(body){
+   let b=[0,1,2,3,4,5,6,7,8],e=8,moves=0;
+   const nb=i=>[i-3,i+3,i%3?i-1:-1,i%3<2?i+1:-1].filter(j=>j>=0&&j<9);
+   for(let k=0,prev=-1;k<160;k++){const opts=nb(e).filter(j=>j!==prev),j=opts[rnd(opts.length)];prev=e;b[e]=b[j];b[j]=8;e=j}
+   if(b.every((v,i)=>v===i))return GAMES.taq.run(body);
+   function show(){
+     body.innerHTML=`<p class="gs">Coups : ${moves}</p><div class="taq">${b.map((v,i)=>v===8?`<div class="tq e"></div>`:`<button class="tq" data-i="${i}" style="background-image:url('${TAQ_IMG}');background-position:${(v%3)*50}% ${Math.floor(v/3)*50}%" aria-label="Pièce ${v+1}"><i>${v+1}</i></button>`).join("")}</div>
+     <p class="gh">Touche une pièce à côté de la case vide pour la faire glisser et reconstitue l'image.</p>`;
+     body.querySelectorAll(".tq[data-i]").forEach(t=>t.onclick=()=>{const i=+t.dataset.i;if(nb(e).indexOf(i)<0)return;b[e]=b[i];b[i]=8;e=i;moves++;
+       if(b.every((v,k)=>v===k)){show();const rec=!stats.taq||moves<stats.taq;if(rec){stats.taq=moves;saveStats()}
+         setTimeout(()=>result(body,moves+" coups",rec?"Nouveau record ! 🎉":"Record : "+stats.taq+" coups",()=>GAMES.taq.run(body)),700)}else show()});
+   }
+   show();
+ }}
+});
 
 addEventListener("hashchange",()=>{preview=location.hash==="#apercu";if(!preview)fake=null;render()});
 let taps=0,tt;document.querySelector("h1").addEventListener("click",()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);if(taps>=5){taps=0;preview=!preview;if(!preview)fake=null;render()}});
