@@ -21,8 +21,11 @@
    COLOUR and TYPE: rouge Noël dominant, papier crème en support, or en accent ; Fraunces + Nunito
    LAYOUT: une colonne mobile : bocal, bouton piocher, papier déplié, compte à rebours, historique */
 :root{color-scheme:light dark;
---bg:light-dark(#a3111c,#3d060b);--bg2:light-dark(#8a0c16,#2a0407);
---paper:light-dark(#fffaf0,#f6ecd9);--ink:#2b1414;--soft:#fff;--gold:#f3c969;--red:#b3121b;--muted:light-dark(#f7d4d6,#e7b9bc)}
+--bg:#a3111c;--bg2:#8a0c16;
+--paper:#fffaf0;--ink:#2b1414;--soft:#fff;--gold:#f3c969;--red:#b3121b;--muted:#f7d4d6}
+/* mode sombre sans light-dark() pour rester compatible avec les anciens iPhone (iOS 16) */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#3d060b;--bg2:#2a0407;--paper:#f6ecd9;--muted:#e7b9bc}}
+:root[data-theme=dark]{--bg:#3d060b;--bg2:#2a0407;--paper:#f6ecd9;--muted:#e7b9bc}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
