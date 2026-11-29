@@ -12,6 +12,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bocal de Noël">
 <title>Le bocal de Noël</title>
+<script>
+/* Diagnostic : affiche les erreurs JavaScript à l'écran (utile sur iPhone, sans console) */
+window.addEventListener("error",function(e){var d=document.getElementById("err");if(!d){d=document.createElement("pre");d.id="err";d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#fff;color:#900;padding:10px;font:13px/1.4 monospace;white-space:pre-wrap;border-radius:8px;max-height:40vh;overflow:auto";(document.body||document.documentElement).appendChild(d)}d.textContent+="Erreur : "+(e.message||"inconnue")+" (ligne "+e.lineno+", col "+e.colno+")\n"});
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
 <style>
